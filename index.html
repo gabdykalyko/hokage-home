@@ -4,120 +4,257 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>hokage.dev — проекты и боты</title>
-  <meta name="description" content="Маленькие проекты, которые я делаю для себя и для Казахстана.">
+  <meta name="description" content="Маленькие приложения и Telegram-боты, сделанные в Алматы.">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍃</text></svg>">
   <style>
     :root {
-      --bg: #0f1210;
-      --card: #171b18;
-      --border: #262c27;
-      --text: #e8ece9;
-      --muted: #8c968f;
-      --accent: #f28c28;
-      --leaf: #5fb36b;
+      color-scheme: light dark;
+      --bg: #fbfaf8;
+      --text: #16171a;
+      --muted: #5f626a;
+      --faint: #7d8087;
+      --line: rgba(22, 23, 26, .08);
+      --glass: rgba(255, 255, 255, .62);
+      --glass-hover: rgba(255, 255, 255, .85);
+      --shadow: 0 1px 2px rgba(22, 23, 26, .04), 0 8px 24px -12px rgba(22, 23, 26, .12);
+      --shadow-hover: 0 2px 4px rgba(22, 23, 26, .05), 0 18px 40px -16px rgba(232, 100, 20, .28);
+      --accent: #d9570a;
+      --accent-2: #f29a1a;
+      --live: #12884c;
+      --glow-1: rgba(250, 140, 40, .28);
+      --glow-2: rgba(255, 196, 92, .22);
+      --glow-3: rgba(95, 179, 107, .14);
     }
-    @media (prefers-color-scheme: light) {
+    @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #f7f6f2;
-        --card: #ffffff;
-        --border: #e4e2da;
-        --text: #1b1f1c;
-        --muted: #6b726d;
-        --accent: #d9700f;
-        --leaf: #2f8a3e;
+        --bg: #0c0d10;
+        --text: #f1f1f3;
+        --muted: #a0a3ab;
+        --faint: #858892;
+        --line: rgba(255, 255, 255, .09);
+        --glass: rgba(255, 255, 255, .04);
+        --glass-hover: rgba(255, 255, 255, .07);
+        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -16px rgba(0, 0, 0, .6);
+        --shadow-hover: 0 2px 4px rgba(0, 0, 0, .3), 0 20px 44px -18px rgba(240, 110, 30, .35);
+        --accent: #ff7a1f;
+        --accent-2: #ffb340;
+        --live: #34d17f;
+        --glow-1: rgba(255, 110, 20, .22);
+        --glow-2: rgba(255, 170, 60, .12);
+        --glow-3: rgba(80, 200, 120, .08);
       }
     }
+
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      justify-content: center;
-      padding: 64px 20px;
+      font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    main { width: 100%; max-width: 720px; }
-    header { margin-bottom: 40px; }
-    .mark { font-size: 40px; line-height: 1; }
-    h1 { font-size: 32px; margin: 16px 0 8px; letter-spacing: -0.01em; }
-    h1 span { color: var(--accent); }
-    .lead { color: var(--muted); margin: 0; max-width: 52ch; }
-    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+    /* soft glow behind the hero */
+    .glow {
+      position: absolute;
+      inset: -20vh -10vw auto;
+      height: 80vh;
+      pointer-events: none;
+      background:
+        radial-gradient(40% 50% at 28% 40%, var(--glow-1), transparent 70%),
+        radial-gradient(35% 45% at 72% 30%, var(--glow-2), transparent 70%),
+        radial-gradient(30% 40% at 55% 75%, var(--glow-3), transparent 70%);
+      filter: blur(20px);
+      z-index: 0;
+    }
+
+    main { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 72px 24px 56px; }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 14px; font-weight: 500; color: var(--muted);
+    }
+    .chip b { color: var(--text); font-weight: 600; }
+
+    h1 {
+      margin: 28px 0 20px;
+      font-size: clamp(40px, 7vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      max-width: 18ch;
+    }
+    h1 .grad {
+      background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .lead { margin: 0; max-width: 46ch; font-size: clamp(17px, 2vw, 20px); color: var(--muted); }
+
+    .stats { display: flex; flex-wrap: wrap; gap: 28px; margin: 36px 0 0; padding: 0; list-style: none; }
+    .stats li { display: flex; align-items: baseline; gap: 8px; color: var(--muted); font-size: 15px; }
+    .stats strong { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+
+    section { margin-top: 88px; }
+    .head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    h2 { margin: 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 650; }
+    .head p { margin: 0; color: var(--faint); font-size: 15px; }
+
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+
     .card {
-      display: block;
-      padding: 20px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--card);
+      position: relative;
+      display: flex; flex-direction: column;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
       color: inherit;
       text-decoration: none;
-      transition: border-color .15s, transform .15s;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
     }
-    a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card h2 { font-size: 18px; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
-    .card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
-    .meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
-    .badge { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; }
-    .badge.live { color: var(--leaf); border-color: currentColor; }
-    h2.section { font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 32px 0 12px; }
-    h2.section:first-of-type { margin-top: 0; }
-    h2.section span { text-transform: none; letter-spacing: 0; font-weight: 400; }
-    footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+    a.card:hover { transform: translateY(-3px); background: var(--glass-hover); box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+    a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .icon {
+      flex: none; width: 52px; height: 52px; border-radius: 15px;
+      display: grid; place-items: center; font-size: 26px;
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card h3 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
+    .card .sub { margin: 2px 0 0; font-size: 14px; color: var(--faint); }
+    .card p.desc { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.55; flex: 1; }
+
+    .foot { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+    .status { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; color: var(--faint); }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .7; }
+    .status.live { color: var(--live); }
+    .status.live::before { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 22%, transparent); }
+    .go { color: var(--muted); font-weight: 500; transition: color .2s, transform .2s; }
+    a.card:hover .go { color: var(--accent); transform: translateX(3px); }
+
+    footer {
+      margin-top: 96px; padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--faint); font-size: 14px;
+    }
+
+    @media (max-width: 560px) {
+      main { padding-top: 48px; }
+      section { margin-top: 64px; }
+      .head { flex-direction: column; gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { transition: none !important; }
+    }
   </style>
 </head>
 <body>
+  <div class="glow" aria-hidden="true"></div>
   <main>
     <header>
-      <div class="mark">🍃</div>
-      <h1>hokage<span>.dev</span></h1>
-      <p class="lead">Маленькие приложения и боты, которые я делаю для себя, друзей и Алматы. Некоторые полезные, некоторые нет.</p>
+      <span class="chip">🍃 <b>hokage.dev</b></span>
+      <h1>Маленькие проекты, <span class="grad">сделанные в&nbsp;Алматы</span></h1>
+      <p class="lead">Приложения и Telegram-боты, которые я делаю для себя, друзей и города. Некоторые полезные, некоторые нет.</p>
+      <ul class="stats">
+        <li><strong>3</strong> бота работают</li>
+        <li><strong>3</strong> сайта в работе</li>
+      </ul>
     </header>
 
-    <h2 class="section">🤖 Telegram-боты <span>для групп</span></h2>
-    <section class="grid">
-      <a class="card" href="https://t.me/hokage_bday_bot">
-        <h2>🎂 Hokage Bday</h2>
-        <p>Помнит дни рождения, предупреждает заранее и поздравляет в полночь.</p>
-        <div class="meta"><span>@hokage_bday_bot</span><span class="badge live">работает</span></div>
-      </a>
-
-      <a class="card" href="https://t.me/hokage_shinoby_bot">
-        <h2>🥷 Hokage Shinobi</h2>
-        <p>Ранги за активность, матометр, самые частые маты и итоги недели.</p>
-        <div class="meta"><span>@hokage_shinoby_bot</span><span class="badge live">работает</span></div>
-      </a>
-
-      <a class="card" href="https://t.me/hokage_meet_bot">
-        <h2>📅 Hokage Meet</h2>
-        <p>Собрать компанию: когда, где, бронь и кто идёт — в одной карточке.</p>
-        <div class="meta"><span>@hokage_meet_bot</span><span class="badge live">работает</span></div>
-      </a>
-    </section>
-
-    <h2 class="section">🌐 Сайты</h2>
-    <section class="grid">
-      <div class="card">
-        <h2>🎾 Duel</h2>
-        <p>Рейтинги игроков, вызовы на матч и чат. Сначала теннис, потом другие виды спорта.</p>
-        <div class="meta"><span>duel.hokage.dev</span><span class="badge">скоро</span></div>
+    <section aria-labelledby="bots">
+      <div class="head">
+        <h2 id="bots">Telegram-боты</h2>
+        <p>Добавьте в групповой чат</p>
       </div>
+      <div class="grid">
+        <a class="card" href="https://t.me/hokage_bday_bot">
+          <div class="top">
+            <div class="icon"><img src="img/bday.webp" alt="" width="52" height="52"></div>
+            <div><h3>Hokage Bday</h3><p class="sub">@hokage_bday_bot</p></div>
+          </div>
+          <p class="desc">Помнит дни рождения, предупреждает заранее и поздравляет в полночь.</p>
+          <div class="foot"><span class="status live">Работает</span><span class="go">Открыть →</span></div>
+        </a>
 
-      <div class="card">
-        <h2>🦷 Dentistry</h2>
-        <p>Поиск стоматологов и клиник: профили, отзывы, портфолио и запись на приём.</p>
-        <div class="meta"><span>dent.hokage.dev</span><span class="badge">скоро</span></div>
-      </div>
+        <a class="card" href="https://t.me/hokage_shinoby_bot">
+          <div class="top">
+            <div class="icon"><img src="img/shinobi.webp" alt="" width="52" height="52"></div>
+            <div><h3>Hokage Shinobi</h3><p class="sub">@hokage_shinoby_bot</p></div>
+          </div>
+          <p class="desc">Ранги за активность, матометр, самые частые маты и итоги недели.</p>
+          <div class="foot"><span class="status live">Работает</span><span class="go">Открыть →</span></div>
+        </a>
 
-      <div class="card">
-        <h2>💸 Budget</h2>
-        <p>Личный бюджет: доходы, расходы, категории и аналитика по тратам.</p>
-        <div class="meta"><span>budget.hokage.dev</span><span class="badge">скоро</span></div>
+        <a class="card" href="https://t.me/hokage_meet_bot">
+          <div class="top">
+            <div class="icon"><img src="img/meet.webp" alt="" width="52" height="52"></div>
+            <div><h3>Hokage Meet</h3><p class="sub">@hokage_meet_bot</p></div>
+          </div>
+          <p class="desc">Собрать компанию: когда, где, бронь и кто идёт — в одной карточке.</p>
+          <div class="foot"><span class="status live">Работает</span><span class="go">Открыть →</span></div>
+        </a>
       </div>
     </section>
 
-    <footer>Сделано в Алматы · 2026</footer>
+    <section aria-labelledby="sites">
+      <div class="head">
+        <h2 id="sites">Сайты</h2>
+        <p>Скоро на поддоменах hokage.dev</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="top">
+            <div class="icon" aria-hidden="true">🎾</div>
+            <div><h3>Duel</h3><p class="sub">duel.hokage.dev</p></div>
+          </div>
+          <p class="desc">Рейтинги игроков, вызовы на матч и чат. Сначала теннис, потом другие виды спорта.</p>
+          <div class="foot"><span class="status">Скоро</span></div>
+        </div>
+
+        <div class="card">
+          <div class="top">
+            <div class="icon" aria-hidden="true">🦷</div>
+            <div><h3>Dentistry</h3><p class="sub">dent.hokage.dev</p></div>
+          </div>
+          <p class="desc">Поиск стоматологов и клиник: профили, отзывы, портфолио и запись на приём.</p>
+          <div class="foot"><span class="status">Скоро</span></div>
+        </div>
+
+        <div class="card">
+          <div class="top">
+            <div class="icon" aria-hidden="true">💸</div>
+            <div><h3>Budget</h3><p class="sub">budget.hokage.dev</p></div>
+          </div>
+          <p class="desc">Личный бюджет: доходы, расходы, категории и аналитика по тратам.</p>
+          <div class="foot"><span class="status">Скоро</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Сделано в Алматы · 2026</span>
+      <span>hokage.dev</span>
+    </footer>
   </main>
 </body>
 </html>
