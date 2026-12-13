@@ -61,6 +61,9 @@
     .meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
     .badge { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; }
     .badge.live { color: var(--leaf); border-color: currentColor; }
+    h2.section { font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 32px 0 12px; }
+    h2.section:first-of-type { margin-top: 0; }
+    h2.section span { text-transform: none; letter-spacing: 0; font-weight: 400; }
     footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
   </style>
 </head>
@@ -72,6 +75,28 @@
       <p class="lead">Деревня проектов. Маленькие приложения и боты, которые я делаю для себя, друзей и Алматы. Некоторые полезные, некоторые нет.</p>
     </header>
 
+    <h2 class="section">🤖 Telegram-боты <span>для групп</span></h2>
+    <section class="grid">
+      <a class="card" href="https://t.me/hokage_bday_bot">
+        <h2>🎂 Hokage Bday</h2>
+        <p>Помнит дни рождения, предупреждает заранее и поздравляет в полночь.</p>
+        <div class="meta"><span>@hokage_bday_bot</span><span class="badge live">работает</span></div>
+      </a>
+
+      <a class="card" href="https://t.me/hokage_shinoby_bot">
+        <h2>🥷 Hokage Shinobi</h2>
+        <p>Ранги за активность, матометр, самые частые маты и итоги недели.</p>
+        <div class="meta"><span>@hokage_shinoby_bot</span><span class="badge live">работает</span></div>
+      </a>
+
+      <a class="card" href="https://t.me/hokage_meet_bot">
+        <h2>📅 Hokage Meet</h2>
+        <p>Собрать компанию: когда, где, бронь и кто идёт — в одной карточке.</p>
+        <div class="meta"><span>@hokage_meet_bot</span><span class="badge live">работает</span></div>
+      </a>
+    </section>
+
+    <h2 class="section">🌐 Сайты</h2>
     <section class="grid">
       <div class="card">
         <h2>🎾 Duel</h2>
@@ -90,24 +115,6 @@
         <p>Личный бюджет: доходы, расходы, категории и аналитика по тратам.</p>
         <div class="meta"><span>budget.hokage.dev</span><span class="badge">скоро</span></div>
       </div>
-
-      <a class="card" href="https://t.me/hokage_bday_bot">
-        <h2>🎂 Hokage Bday</h2>
-        <p>Telegram-бот для групп: помнит дни рождения, предупреждает заранее и поздравляет в полночь.</p>
-        <div class="meta"><span>@hokage_bday_bot</span><span class="badge live">работает</span></div>
-      </a>
-
-      <a class="card" href="https://t.me/hokage_shinoby_bot">
-        <h2>🥷 Hokage Shinobi</h2>
-        <p>Telegram-бот для групп: ранги за активность, матометр, самые частые маты и итоги недели.</p>
-        <div class="meta"><span>@hokage_shinoby_bot</span><span class="badge live">работает</span></div>
-      </a>
-
-      <a class="card" href="https://t.me/hokage_meet_bot">
-        <h2>📅 Hokage Meet</h2>
-        <p>Telegram-бот для групп: собрать компанию — когда, где, бронь и кто идёт, в одной карточке.</p>
-        <div class="meta"><span>@hokage_meet_bot</span><span class="badge live">работает</span></div>
-      </a>
     </section>
 
     <footer>Сделано в Алматы · 2026</footer>
