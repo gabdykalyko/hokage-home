@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hokage.dev — деревня проектов</title>
+  <meta name="description" content="Маленькие проекты, которые я делаю для себя и для Казахстана.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍃</text></svg>">
+  <style>
+    :root {
+      --bg: #0f1210;
+      --card: #171b18;
+      --border: #262c27;
+      --text: #e8ece9;
+      --muted: #8c968f;
+      --accent: #f28c28;
+      --leaf: #5fb36b;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f6f2;
+        --card: #ffffff;
+        --border: #e4e2da;
+        --text: #1b1f1c;
+        --muted: #6b726d;
+        --accent: #d9700f;
+        --leaf: #2f8a3e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 64px 20px;
+    }
+    main { width: 100%; max-width: 720px; }
+    header { margin-bottom: 40px; }
+    .mark { font-size: 40px; line-height: 1; }
+    h1 { font-size: 32px; margin: 16px 0 8px; letter-spacing: -0.01em; }
+    h1 span { color: var(--accent); }
+    .lead { color: var(--muted); margin: 0; max-width: 52ch; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .card {
+      display: block;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color .15s, transform .15s;
+    }
+    a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h2 { font-size: 18px; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+    .meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+    .badge { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; }
+    .badge.live { color: var(--leaf); border-color: currentColor; }
+    footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="mark">🍃</div>
+      <h1>hokage<span>.dev</span></h1>
+      <p class="lead">Деревня проектов. Маленькие приложения и боты, которые я делаю для себя, друзей и Алматы. Некоторые полезные, некоторые нет.</p>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>🎾 Duel</h2>
+        <p>Рейтинги игроков, вызовы на матч и чат. Сначала теннис, потом другие виды спорта.</p>
+        <div class="meta"><span>duel.hokage.dev</span><span class="badge">скоро</span></div>
+      </div>
+
+      <div class="card">
+        <h2>🦷 Dentistry</h2>
+        <p>Поиск стоматологов и клиник: профили, отзывы, портфолио и запись на приём.</p>
+        <div class="meta"><span>dent.hokage.dev</span><span class="badge">скоро</span></div>
+      </div>
+
+      <div class="card">
+        <h2>💸 Budget</h2>
+        <p>Личный бюджет: доходы, расходы, категории и аналитика по тратам.</p>
+        <div class="meta"><span>budget.hokage.dev</span><span class="badge">скоро</span></div>
+      </div>
+
+      <div class="card">
+        <h2>🎂 Birthday bot</h2>
+        <p>Telegram-бот, который помнит дни рождения в чате и сам поздравляет утром.</p>
+        <div class="meta"><span>Telegram</span><span class="badge">скоро</span></div>
+      </div>
+    </section>
+
+    <footer>Сделано в Алматы · 2026</footer>
+  </main>
+</body>
+</html>
