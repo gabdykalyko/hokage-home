@@ -1,0 +1,14 @@
+# Coolify (Docker Compose build pack) runs the image that GitHub Actions built and pushed to GHCR
+# (.github/workflows/image.yml). There is no build: section, so nothing is built on the server.
+services:
+  web:
+    image: ghcr.io/gabdykalyko/hokage-home:main
+    restart: unless-stopped
+    mem_limit: 64m
+    mem_reservation: 32m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      start_interval: 2s
