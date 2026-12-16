@@ -1,0 +1,33 @@
+# PR check: build the image, run nginx -t, and verify the security headers on 200 and 404.
+name: Check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  headers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t hokage-home:test .
+      - name: nginx -t
+        run: docker run --rm hokage-home:test nginx -t
+      - name: Check headers
+        run: |
+          docker run -d --name site -p 8080:80 hokage-home:test
+          for i in $(seq 1 20); do curl -fsS -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
+          fail=0
+          for path in / /does-not-exist; do
+            h=$(curl -si "http://127.0.0.1:8080$path" | tr -d '\r')
+            echo "--- $path"; echo "$h" | head -20
+            for name in Strict-Transport-Security X-Frame-Options X-Content-Type-Options Referrer-Policy Content-Security-Policy; do
+              echo "$h" | grep -qi "^$name:" || { echo "::error::missing $name on $path"; fail=1; }
+            done
+          done
+          curl -fsS -o /dev/null http://127.0.0.1:8080/img/bday.webp || fail=1
+          exit $fail
