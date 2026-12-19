@@ -29,6 +29,9 @@ jobs:
               echo "$h" | grep -qi "^$name:" || { echo "::error::missing $name on $path"; fail=1; }
             done
           done
-          curl -fsS -o /dev/null http://127.0.0.1:8080/img/bday.webp || fail=1
+          for asset in /img/bday.webp /img/og.jpg /img/logo.svg /img/ridges.svg /favicon.ico /favicon.svg /apple-touch-icon.png /fonts/manrope-cyrillic.woff2 /fonts/unbounded-latin.woff2; do
+            curl -fsS -o /dev/null "http://127.0.0.1:8080$asset" || { echo "::error::missing $asset"; fail=1; }
+          done
+          curl -fsS http://127.0.0.1:8080/ | grep -q 'href="/privacy"' || { echo "::error::no /privacy link on /"; fail=1; }
           curl -fsS http://127.0.0.1:8080/privacy | grep -q "Privacy Policy" || fail=1
           exit $fail
