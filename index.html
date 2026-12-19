@@ -3,261 +3,415 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>hokage.dev — проекты и боты</title>
-  <meta name="description" content="Маленькие приложения и Telegram-боты, сделанные в Алматы.">
-  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍃</text></svg>">
+  <title>Hokage Dev — был стоматологом, стал AI-инженером</title>
+  <meta name="description" content="Был стоматологом, стал AI-инженером. Рассказываю, как сменить профессию и как устроена работа в IT изнутри. Видео на YouTube, в Instagram и TikTok.">
+  <link rel="canonical" href="https://hokage.dev/">
+  <meta name="theme-color" content="#0b1522">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hokage Dev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://hokage.dev/">
+  <meta property="og:title" content="Hokage Dev — был стоматологом, стал AI-инженером">
+  <meta property="og:description" content="Рассказываю, как сменить профессию и как устроена работа в IT изнутри. Длинные видео на YouTube.">
+  <meta property="og:image" content="https://hokage.dev/img/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Логотип Hokage Dev на фоне гор Алатау и ночного Алматы, надпись «Стоматология, код, мото»">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hokage Dev — был стоматологом, стал AI-инженером">
+  <meta name="twitter:description" content="Рассказываю, как сменить профессию и как устроена работа в IT изнутри.">
+  <meta name="twitter:image" content="https://hokage.dev/img/og.jpg">
+  <meta name="twitter:image:alt" content="Логотип Hokage Dev на фоне гор Алатау и ночного Алматы">
+
   <style>
+    /* Self-hosted, subset fonts (SIL OFL 1.1, see fonts/README.md). */
+    @font-face { font-family: "Manrope"; font-style: normal; font-weight: 500 800; font-display: swap;
+      src: url(/fonts/manrope-latin.woff2) format("woff2");
+      unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AB, U+00B7, U+00BB, U+2013-2014, U+2019, U+201C-201E, U+2026, U+2190, U+2192, U+2197; }
+    @font-face { font-family: "Manrope"; font-style: normal; font-weight: 500 800; font-display: swap;
+      src: url(/fonts/manrope-cyrillic.woff2) format("woff2");
+      unicode-range: U+0401, U+0410-044F, U+0451, U+2116; }
+    @font-face { font-family: "Unbounded"; font-style: normal; font-weight: 600 700; font-display: swap;
+      src: url(/fonts/unbounded-latin.woff2) format("woff2");
+      unicode-range: U+0020-007E, U+00A0, U+00B7, U+2014; }
+    @font-face { font-family: "Unbounded"; font-style: normal; font-weight: 600 700; font-display: swap;
+      src: url(/fonts/unbounded-cyrillic.woff2) format("woff2");
+      unicode-range: U+0401, U+0410-044F, U+0451; }
+
+    /* Alatau Dusk palette from the Hokage Dev brand kit */
     :root {
-      color-scheme: light dark;
-      --bg: #fbfaf8;
-      --text: #16171a;
-      --muted: #5f626a;
-      --faint: #7d8087;
-      --line: rgba(22, 23, 26, .08);
-      --glass: rgba(255, 255, 255, .62);
-      --glass-hover: rgba(255, 255, 255, .85);
-      --shadow: 0 1px 2px rgba(22, 23, 26, .04), 0 8px 24px -12px rgba(22, 23, 26, .12);
-      --shadow-hover: 0 2px 4px rgba(22, 23, 26, .05), 0 18px 40px -16px rgba(232, 100, 20, .28);
-      --accent: #d9570a;
-      --accent-2: #f29a1a;
-      --live: #12884c;
-      --glow-1: rgba(250, 140, 40, .28);
-      --glow-2: rgba(255, 196, 92, .22);
-      --glow-3: rgba(95, 179, 107, .14);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0c0d10;
-        --text: #f1f1f3;
-        --muted: #a0a3ab;
-        --faint: #858892;
-        --line: rgba(255, 255, 255, .09);
-        --glass: rgba(255, 255, 255, .04);
-        --glass-hover: rgba(255, 255, 255, .07);
-        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -16px rgba(0, 0, 0, .6);
-        --shadow-hover: 0 2px 4px rgba(0, 0, 0, .3), 0 20px 44px -18px rgba(240, 110, 30, .35);
-        --accent: #ff7a1f;
-        --accent-2: #ffb340;
-        --live: #34d17f;
-        --glow-1: rgba(255, 110, 20, .22);
-        --glow-2: rgba(255, 170, 60, .12);
-        --glow-3: rgba(80, 200, 120, .08);
-      }
+      color-scheme: dark;
+      --night: #0b1522;
+      --ink: #0e1a2b;
+      --deep: #16324a;
+      --ridge: #2a4a66;
+      --cream: #f4ebdd;
+      --sun: #f3b33d;
+      --sun-hi: #ffc75c;
+      --teal: #19b5b9;
+      --teal-text: #4fd0d3;
+      --muted: #b4bfcc;
+      --faint: #8d9aab;
+      --line: rgba(244, 235, 221, .1);
+      --card: rgba(22, 50, 74, .38);
+      --card-hover: rgba(22, 50, 74, .62);
+      --live: #5ad69a;
+      --display: "Unbounded", "Manrope", system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
     body {
       margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: var(--night);
+      color: var(--cream);
+      font: 500 16px/1.6 "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+    .skip { position: absolute; left: 12px; top: -48px; z-index: 10; padding: 8px 14px; border-radius: 10px; background: var(--sun); color: var(--ink); font-weight: 700; text-decoration: none; }
+    .skip:focus { top: 12px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    /* soft glow behind the hero */
-    .glow {
-      position: absolute;
-      inset: -20vh -10vw auto;
-      height: 80vh;
-      pointer-events: none;
-      background:
-        radial-gradient(40% 50% at 28% 40%, var(--glow-1), transparent 70%),
-        radial-gradient(35% 45% at 72% 30%, var(--glow-2), transparent 70%),
-        radial-gradient(30% 40% at 55% 75%, var(--glow-3), transparent 70%);
-      filter: blur(20px);
-      z-index: 0;
+    /* ---------- hero ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #08111d 0%, var(--ink) 45%, #15334a 80%, #1d4a63 100%);
+      padding-bottom: clamp(150px, 25vw, 340px);
+    }
+    .hero::before { /* stars */
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+      background-image:
+        radial-gradient(1.2px 1.2px at 12% 18%, var(--cream) 50%, transparent 51%),
+        radial-gradient(1px 1px at 27% 42%, var(--cream) 50%, transparent 51%),
+        radial-gradient(1.4px 1.4px at 41% 12%, var(--cream) 50%, transparent 51%),
+        radial-gradient(1px 1px at 58% 30%, var(--cream) 50%, transparent 51%),
+        radial-gradient(1.3px 1.3px at 66% 8%, var(--cream) 50%, transparent 51%),
+        radial-gradient(1px 1px at 79% 24%, var(--cream) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 88% 14%, var(--cream) 50%, transparent 51%),
+        radial-gradient(1px 1px at 94% 38%, var(--cream) 50%, transparent 51%),
+        radial-gradient(1px 1px at 6% 54%, var(--cream) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 35% 60%, var(--cream) 50%, transparent 51%),
+        radial-gradient(1px 1px at 51% 52%, var(--cream) 50%, transparent 51%);
+    }
+    .ridges {
+      position: absolute; left: 0; right: 0; bottom: -1px;
+      width: 100%; height: clamp(180px, 32vw, 420px);
+      object-fit: cover; object-position: 50% 100%;
+      pointer-events: none; user-select: none;
     }
 
-    main { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 72px 24px 56px; }
+    .nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(180deg, var(--ink), var(--deep)); border: 1px solid var(--line); padding: 2px; }
+    .brand span { font: 700 18px/1 var(--display); letter-spacing: -.01em; }
+    .nav ul { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .nav a.ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--muted); transition: color .2s, background .2s; }
+    .nav a.ic:hover { color: var(--cream); background: rgba(244, 235, 221, .08); }
+    .ic svg { width: 22px; height: 22px; }
 
-    .chip {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px 6px 10px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      font-size: 14px; font-weight: 500; color: var(--muted);
-    }
-    .chip b { color: var(--text); font-weight: 600; }
-
+    .hero-body { position: relative; z-index: 2; padding-top: clamp(56px, 10vw, 112px); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(14, 26, 43, .6); color: var(--muted); font-size: 14px; font-weight: 600; }
+    .eyebrow b { color: var(--teal-text); font-weight: 700; }
     h1 {
-      margin: 28px 0 20px;
-      font-size: clamp(40px, 7vw, 76px);
-      line-height: 1.02;
-      letter-spacing: -0.035em;
-      font-weight: 700;
-      max-width: 18ch;
+      margin: 22px 0 20px;
+      max-width: 15ch;
+      font: 700 clamp(30px, 6.2vw, 68px)/1.08 var(--display);
+      letter-spacing: -.03em;
+      text-wrap: balance;
     }
-    h1 .grad {
-      background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
-      -webkit-background-clip: text; background-clip: text;
-      color: transparent;
+    h1 em { font-style: normal; color: var(--sun); white-space: nowrap; }
+    .lead { margin: 0; max-width: 40ch; color: var(--muted); font-size: clamp(18px, 2.2vw, 22px); line-height: 1.5; }
+
+    .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      min-height: 52px; padding: 0 22px;
+      border-radius: 14px; border: 1px solid var(--line);
+      font-weight: 700; font-size: 16px; text-decoration: none;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
-    .lead { margin: 0; max-width: 46ch; font-size: clamp(17px, 2vw, 20px); color: var(--muted); }
+    .btn svg { width: 22px; height: 22px; flex: none; }
+    .btn-primary { background: var(--sun); color: var(--ink); border-color: transparent; padding: 0 26px; font-size: 17px; box-shadow: 0 10px 30px -10px rgba(243, 179, 61, .55); }
+    .btn-primary:hover { background: var(--sun-hi); transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(243, 179, 61, .7); }
+    .btn-ghost { background: rgba(14, 26, 43, .55); color: var(--cream); }
+    .btn-ghost:hover { border-color: rgba(244, 235, 221, .3); background: rgba(22, 50, 74, .7); transform: translateY(-2px); }
+    .cta-note { margin: 14px 0 0; color: var(--faint); font-size: 14px; }
 
-    .stats { display: flex; flex-wrap: wrap; gap: 28px; margin: 36px 0 0; padding: 0; list-style: none; }
-    .stats li { display: flex; align-items: baseline; gap: 8px; color: var(--muted); font-size: 15px; }
-    .stats strong { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
-
-    section { margin-top: 88px; }
-    .head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-    h2 { margin: 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 650; }
+    /* ---------- sections ---------- */
+    main section { padding-top: clamp(64px, 9vw, 104px); }
+    .head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; margin-bottom: 24px; }
+    h2 { margin: 0; font: 700 clamp(24px, 3.2vw, 32px)/1.2 var(--display); letter-spacing: -.02em; }
     .head p { margin: 0; color: var(--faint); font-size: 15px; }
+    h3 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
 
-    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+    .grid.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 
     .card {
-      position: relative;
-      display: flex; flex-direction: column;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: var(--shadow);
-      color: inherit;
-      text-decoration: none;
-      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      position: relative; display: flex; flex-direction: column;
+      padding: 22px; border: 1px solid var(--line); border-radius: 20px;
+      background: var(--card); color: inherit; text-decoration: none;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
     }
-    a.card:hover { transform: translateY(-3px); background: var(--glass-hover); box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
-    a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    a.card:hover { transform: translateY(-3px); background: var(--card-hover); border-color: rgba(243, 179, 61, .4); }
+    .card p { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
 
-    .top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-    .icon {
-      flex: none; width: 52px; height: 52px; border-radius: 15px;
-      display: grid; place-items: center; font-size: 26px;
-      background: color-mix(in srgb, var(--accent) 10%, transparent);
-      border: 1px solid var(--line);
-      overflow: hidden;
+    /* rubrics */
+    .rubric .glyph { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 16px; border-radius: 14px; background: rgba(25, 181, 185, .12); color: var(--teal-text); }
+    .rubric:nth-child(2n) .glyph { background: rgba(243, 179, 61, .12); color: var(--sun); }
+    .rubric .glyph svg { width: 26px; height: 26px; }
+
+    /* socials */
+    .socials { display: grid; gap: 16px; grid-template-columns: 1.4fr 1fr 1fr; }
+    .social .row { display: flex; align-items: center; gap: 14px; }
+    .social .logo { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 15px; background: rgba(244, 235, 221, .08); }
+    .social .logo svg { width: 28px; height: 28px; }
+    .social .handle { margin: 2px 0 0; color: var(--faint); font-size: 14px; }
+    .social .go { margin-top: auto; padding-top: 18px; color: var(--muted); font-weight: 700; font-size: 15px; transition: color .2s; }
+    a.social:hover .go { color: var(--sun); }
+    .social.main { background: linear-gradient(150deg, rgba(243, 179, 61, .16), rgba(22, 50, 74, .45) 55%); border-color: rgba(243, 179, 61, .35); }
+    .social.main .logo { background: var(--sun); color: var(--ink); }
+    .social.main .go { color: var(--sun); }
+    .badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(243, 179, 61, .16); color: var(--sun); font-size: 12px; font-weight: 800; vertical-align: 2px; letter-spacing: .02em; }
+
+    /* projects */
+    .group + .group { margin-top: 40px; }
+    .group h3.sub-h { margin: 0 0 14px; color: var(--muted); font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .proj .top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .proj .icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px; overflow: hidden; background: rgba(244, 235, 221, .08); border: 1px solid var(--line); font-size: 24px; }
+    .proj .icon svg { width: 26px; height: 26px; color: var(--teal-text); }
+    .proj .icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .proj h4 { margin: 0; font-size: 17px; font-weight: 800; }
+    .proj .host { margin: 0; color: var(--faint); font-size: 14px; }
+    .proj p.desc { margin: 0 0 18px; flex: 1; }
+    .proj .foot { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+    .status { display: inline-flex; align-items: center; gap: 8px; color: var(--live); font-weight: 700; }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(90, 214, 154, .2); }
+    .proj .go { color: var(--muted); font-weight: 700; transition: color .2s, transform .2s; }
+    a.proj:hover .go { color: var(--sun); transform: translateX(3px); }
+
+    footer { margin-top: clamp(72px, 10vw, 112px); border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 36px; color: var(--faint); font-size: 14px; }
+    footer nav ul { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
+    footer a { text-underline-offset: 3px; text-decoration-color: rgba(244, 235, 221, .3); }
+    footer a:hover { color: var(--cream); }
+
+    @media (max-width: 860px) {
+      .socials { grid-template-columns: 1fr 1fr; }
+      .social.main { grid-column: 1 / -1; }
     }
-    .icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card h3 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
-    .card .sub { margin: 2px 0 0; font-size: 14px; color: var(--faint); }
-    .card p.desc { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.55; flex: 1; }
-
-    .foot { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
-    .status { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; color: var(--faint); }
-    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .7; }
-    .status.live { color: var(--live); }
-    .status.live::before { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 22%, transparent); }
-    .go { color: var(--muted); font-weight: 500; transition: color .2s, transform .2s; }
-    a.card:hover .go { color: var(--accent); transform: translateX(3px); }
-
-    footer {
-      margin-top: 96px; padding-top: 24px;
-      border-top: 1px solid var(--line);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      color: var(--faint); font-size: 14px;
-    }
-
-    footer a { color: inherit; text-underline-offset: 3px; }
-
     @media (max-width: 560px) {
-      main { padding-top: 48px; }
-      section { margin-top: 64px; }
-      .head { flex-direction: column; gap: 4px; }
+      .wrap { padding: 0 18px; }
+      .brand span { font-size: 16px; }
+      .nav ul { gap: 0; }
+      .cta .btn { flex: 1 1 auto; justify-content: center; }
+      .cta .btn-primary { flex-basis: 100%; }
+      .socials { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       *, *::before { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="glow" aria-hidden="true"></div>
-  <main>
-    <header>
-      <span class="chip">🍃 <b>hokage.dev</b></span>
-      <h1>Маленькие проекты, <span class="grad">сделанные в&nbsp;Алматы</span></h1>
-      <p class="lead">Приложения и Telegram-боты, которые я делаю для себя, друзей и города. Некоторые полезные, некоторые нет.</p>
-      <ul class="stats">
-        <li><strong>3</strong> бота работают</li>
-        <li><strong>3</strong> сайта работают</li>
-      </ul>
-    </header>
+  <a class="skip" href="#content">К содержанию</a>
 
-    <section aria-labelledby="bots">
+  <header class="hero">
+    <div class="wrap">
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="brand" href="/" aria-label="Hokage Dev, на главную">
+          <img src="/img/logo.svg" alt="" width="40" height="40">
+          <span>Hokage Dev</span>
+        </a>
+        <ul>
+          <li><a class="ic" href="https://youtube.com/@hokage_dev" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a></li>
+          <li><a class="ic" href="https://www.instagram.com/hokage.dev" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a></li>
+          <li><a class="ic" href="https://www.tiktok.com/@hokage.dev" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7a4.7 4.7 0 0 1-4.6-4.7Z"/></svg></a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-body">
+        <p class="eyebrow"><b>Hokage Dev</b> · Алматы</p>
+        <h1>Был стоматологом, стал <em>AI-инженером</em></h1>
+        <p class="lead">Рассказываю, как сменить профессию и как устроена работа в&nbsp;IT изнутри.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://youtube.com/@hokage_dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+            Смотреть на YouTube
+          </a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/hokage.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>
+            Instagram
+          </a>
+          <a class="btn btn-ghost" href="https://www.tiktok.com/@hokage.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7a4.7 4.7 0 0 1-4.6-4.7Z"/></svg>
+            TikTok
+          </a>
+        </div>
+        <p class="cta-note">Длинные видео на YouTube, короткие в Instagram и TikTok.</p>
+      </div>
+    </div>
+    <img class="ridges" src="/img/ridges.svg" alt="" aria-hidden="true" width="2560" height="620">
+  </header>
+
+  <main id="content" class="wrap">
+    <section aria-labelledby="topics">
       <div class="head">
-        <h2 id="bots">Telegram-боты</h2>
-        <p>Добавьте в групповой чат</p>
+        <h2 id="topics">О чём канал</h2>
+        <p>Четыре рубрики, без личной жизни</p>
       </div>
       <div class="grid">
-        <a class="card" href="https://t.me/hokage_bday_bot">
-          <div class="top">
-            <div class="icon"><img src="img/bday.webp" alt="" width="52" height="52"></div>
-            <div><h3>Hokage Bday</h3><p class="sub">@hokage_bday_bot</p></div>
-          </div>
-          <p class="desc">Помнит дни рождения, предупреждает заранее и поздравляет в полночь.</p>
-          <div class="foot"><span class="status live">Работает</span><span class="go">Открыть →</span></div>
-        </a>
+        <article class="card rubric">
+          <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 10 11l4 4 6-8"/><path d="M15 7h5v5"/></svg></div>
+          <h3>Путь из медицины в&nbsp;IT</h3>
+          <p>Как я ушёл из стоматологии в программирование: честно, со сроками и ошибками.</p>
+        </article>
+        <article class="card rubric">
+          <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 9l-2 2 2 2M15 9l2 2-2 2"/></svg></div>
+          <h3>Работа в IT</h3>
+          <p>Удалёнка в американской компании, собеседования и ИИ в ежедневной работе.</p>
+        </article>
+        <article class="card rubric">
+          <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3C5 3 3.5 5 3.5 7.5c0 3 1.5 4.5 2 8 .4 3 1 5.5 2.5 5.5 1.8 0 1.6-5 4-5s2.2 5 4 5c1.5 0 2.1-2.5 2.5-5.5.5-3.5 2-5 2-8C20.5 5 19 3 16.5 3c-2 0-2.8 1-4.5 1S9.5 3 7.5 3Z"/></svg></div>
+          <h3>Стоматология изнутри</h3>
+          <p>Как устроена профессия стоматолога: учёба, практика и будни клиники глазами врача.</p>
+        </article>
+        <article class="card rubric">
+          <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 10h5l4.5 6.5M14 10l-1.5-4H16M9 10l3 6.5h-1"/></svg></div>
+          <h3>Мото по Алматы</h3>
+          <p>Поездки по городу и в горы, права категории A и экипировка.</p>
+        </article>
+      </div>
+    </section>
 
-        <a class="card" href="https://t.me/hokage_shinoby_bot">
-          <div class="top">
-            <div class="icon"><img src="img/shinobi.webp" alt="" width="52" height="52"></div>
-            <div><h3>Hokage Shinobi</h3><p class="sub">@hokage_shinoby_bot</p></div>
+    <section aria-labelledby="watch">
+      <div class="head">
+        <h2 id="watch">Где смотреть</h2>
+        <p>Подписывайтесь там, где удобно</p>
+      </div>
+      <div class="socials">
+        <a class="card social main" href="https://youtube.com/@hokage_dev">
+          <div class="row">
+            <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></span>
+            <div><h3>YouTube <span class="badge">Главное</span></h3><p class="handle">@hokage_dev</p></div>
           </div>
-          <p class="desc">Ранги за активность, матометр, самые частые маты и итоги недели.</p>
-          <div class="foot"><span class="status live">Работает</span><span class="go">Открыть →</span></div>
+          <p>Длинные видео: путь в IT по шагам, работа изнутри, разборы и истории из клиники.</p>
+          <span class="go">Смотреть канал →</span>
         </a>
-
-        <a class="card" href="https://t.me/hokage_meet_bot">
-          <div class="top">
-            <div class="icon"><img src="img/meet.webp" alt="" width="52" height="52"></div>
-            <div><h3>Hokage Meet</h3><p class="sub">@hokage_meet_bot</p></div>
+        <a class="card social" href="https://www.instagram.com/hokage.dev">
+          <div class="row">
+            <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></span>
+            <div><h3>Instagram</h3><p class="handle">@hokage.dev</p></div>
           </div>
-          <p class="desc">Собрать компанию: когда, где, бронь и кто идёт — в одной карточке.</p>
-          <div class="foot"><span class="status live">Работает</span><span class="go">Открыть →</span></div>
+          <p>Reels и короткие заметки между выпусками.</p>
+          <span class="go">Открыть →</span>
+        </a>
+        <a class="card social" href="https://www.tiktok.com/@hokage.dev">
+          <div class="row">
+            <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7a4.7 4.7 0 0 1-4.6-4.7Z"/></svg></span>
+            <div><h3>TikTok</h3><p class="handle">@hokage.dev</p></div>
+          </div>
+          <p>Короткие видео: IT, стоматология и мото.</p>
+          <span class="go">Открыть →</span>
         </a>
       </div>
     </section>
 
-    <section aria-labelledby="sites">
+    <section aria-labelledby="projects">
       <div class="head">
-        <h2 id="sites">Сайты</h2>
-        <p>На поддоменах hokage.dev</p>
+        <h2 id="projects">Проекты</h2>
+        <p>Боты и сайты, которые я делаю в Алматы</p>
       </div>
-      <div class="grid">
-        <a class="card" href="https://budget.hokage.dev">
-          <div class="top">
-            <div class="icon"><img src="img/budget.webp" alt="" width="52" height="52"></div>
-            <div><h3>Budget</h3><p class="sub">budget.hokage.dev</p></div>
-          </div>
-          <p class="desc">Личный бюджет в тенге: доходы, расходы, категории и аналитика. Вход через Telegram, без паролей.</p>
-          <div class="foot"><span class="status live">Работает</span><span class="go">Открыть →</span></div>
-        </a>
 
-        <a class="card" href="https://stomdoc.hokage.dev">
-          <div class="top">
-            <div class="icon" aria-hidden="true">🦷</div>
-            <div><h3>Dentistry</h3><p class="sub">stomdoc.hokage.dev</p></div>
-          </div>
-          <p class="desc">Поиск стоматологов и клиник: профили, отзывы, портфолио и запись на приём.</p>
-          <div class="foot"><span class="status live">Работает</span><span class="go">Открыть →</span></div>
-        </a>
+      <div class="group">
+        <h3 class="sub-h">Telegram-боты · добавьте в групповой чат</h3>
+        <div class="grid wide">
+          <a class="card proj" href="https://t.me/hokage_bday_bot">
+            <div class="top">
+              <div class="icon"><img src="/img/bday.webp" alt="" width="48" height="48"></div>
+              <div><h4>Hokage Bday</h4><p class="host">@hokage_bday_bot</p></div>
+            </div>
+            <p class="desc">Помнит дни рождения, предупреждает заранее и поздравляет в полночь.</p>
+            <div class="foot"><span class="status">Работает</span><span class="go" aria-hidden="true">Открыть →</span></div>
+          </a>
+          <a class="card proj" href="https://t.me/hokage_shinoby_bot">
+            <div class="top">
+              <div class="icon"><img src="/img/shinobi.webp" alt="" width="48" height="48"></div>
+              <div><h4>Hokage Shinobi</h4><p class="host">@hokage_shinoby_bot</p></div>
+            </div>
+            <p class="desc">Ранги за активность, матометр, самые частые маты и итоги недели.</p>
+            <div class="foot"><span class="status">Работает</span><span class="go" aria-hidden="true">Открыть →</span></div>
+          </a>
+          <a class="card proj" href="https://t.me/hokage_meet_bot">
+            <div class="top">
+              <div class="icon"><img src="/img/meet.webp" alt="" width="48" height="48"></div>
+              <div><h4>Hokage Meet</h4><p class="host">@hokage_meet_bot</p></div>
+            </div>
+            <p class="desc">Собрать компанию: когда, где, бронь и кто идёт — в одной карточке.</p>
+            <div class="foot"><span class="status">Работает</span><span class="go" aria-hidden="true">Открыть →</span></div>
+          </a>
+        </div>
+      </div>
 
-        <a class="card" href="https://duel.hokage.dev">
-          <div class="top">
-            <div class="icon" aria-hidden="true">🎾</div>
-            <div><h3>Duel</h3><p class="sub">duel.hokage.dev</p></div>
-          </div>
-          <p class="desc">Рейтинги игроков, вызовы на матч и чат. Сначала теннис, потом другие виды спорта.</p>
-          <div class="foot"><span class="status live">Работает</span><span class="go">Открыть →</span></div>
-        </a>
-
+      <div class="group">
+        <h3 class="sub-h">Сайты · на поддоменах hokage.dev</h3>
+        <div class="grid wide">
+          <a class="card proj" href="https://budget.hokage.dev">
+            <div class="top">
+              <div class="icon"><img src="/img/budget.webp" alt="" width="48" height="48"></div>
+              <div><h4>Budget</h4><p class="host">budget.hokage.dev</p></div>
+            </div>
+            <p class="desc">Личный бюджет в тенге: доходы, расходы, категории и аналитика. Вход через Telegram, без паролей.</p>
+            <div class="foot"><span class="status">Работает</span><span class="go" aria-hidden="true">Открыть →</span></div>
+          </a>
+          <a class="card proj" href="https://stomdoc.hokage.dev">
+            <div class="top">
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3C5 3 3.5 5 3.5 7.5c0 3 1.5 4.5 2 8 .4 3 1 5.5 2.5 5.5 1.8 0 1.6-5 4-5s2.2 5 4 5c1.5 0 2.1-2.5 2.5-5.5.5-3.5 2-5 2-8C20.5 5 19 3 16.5 3c-2 0-2.8 1-4.5 1S9.5 3 7.5 3Z"/></svg></div>
+              <div><h4>Dentistry</h4><p class="host">stomdoc.hokage.dev</p></div>
+            </div>
+            <p class="desc">Поиск стоматологов и клиник: профили, отзывы, портфолио и запись на приём.</p>
+            <div class="foot"><span class="status">Работает</span><span class="go" aria-hidden="true">Открыть →</span></div>
+          </a>
+          <a class="card proj" href="https://duel.hokage.dev">
+            <div class="top">
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8"/></svg></div>
+              <div><h4>Duel</h4><p class="host">duel.hokage.dev</p></div>
+            </div>
+            <p class="desc">Рейтинги игроков, вызовы на матч и чат. Сначала теннис, потом другие виды спорта.</p>
+            <div class="foot"><span class="status">Работает</span><span class="go" aria-hidden="true">Открыть →</span></div>
+          </a>
+        </div>
       </div>
     </section>
-
-    <footer>
-      <span>Сделано в Алматы · 2026</span>
-      <span><a href="/privacy">Privacy</a> · hokage.dev</span>
-    </footer>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Hokage Dev · Алматы · 2026</span>
+      <nav aria-label="Ссылки в подвале">
+        <ul>
+          <li><a href="https://youtube.com/@hokage_dev">YouTube</a></li>
+          <li><a href="https://www.instagram.com/hokage.dev">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@hokage.dev">TikTok</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
