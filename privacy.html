@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — hokage.dev</title>
+  <meta name="description" content="Privacy Policy for Hokage Content, a personal YouTube tool for the @hokage_dev channel.">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍃</text></svg>">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fbfaf8;
+      --text: #16171a;
+      --muted: #5f626a;
+      --faint: #7d8087;
+      --line: rgba(22, 23, 26, .08);
+      --glass: rgba(255, 255, 255, .62);
+      --glass-hover: rgba(255, 255, 255, .85);
+      --shadow: 0 1px 2px rgba(22, 23, 26, .04), 0 8px 24px -12px rgba(22, 23, 26, .12);
+      --shadow-hover: 0 2px 4px rgba(22, 23, 26, .05), 0 18px 40px -16px rgba(232, 100, 20, .28);
+      --accent: #d9570a;
+      --accent-2: #f29a1a;
+      --live: #12884c;
+      --glow-1: rgba(250, 140, 40, .28);
+      --glow-2: rgba(255, 196, 92, .22);
+      --glow-3: rgba(95, 179, 107, .14);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0d10;
+        --text: #f1f1f3;
+        --muted: #a0a3ab;
+        --faint: #858892;
+        --line: rgba(255, 255, 255, .09);
+        --glass: rgba(255, 255, 255, .04);
+        --glass-hover: rgba(255, 255, 255, .07);
+        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -16px rgba(0, 0, 0, .6);
+        --shadow-hover: 0 2px 4px rgba(0, 0, 0, .3), 0 20px 44px -18px rgba(240, 110, 30, .35);
+        --accent: #ff7a1f;
+        --accent-2: #ffb340;
+        --live: #34d17f;
+        --glow-1: rgba(255, 110, 20, .22);
+        --glow-2: rgba(255, 170, 60, .12);
+        --glow-3: rgba(80, 200, 120, .08);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* soft glow behind the hero */
+    .glow {
+      position: absolute;
+      inset: -20vh -10vw auto;
+      height: 80vh;
+      pointer-events: none;
+      background:
+        radial-gradient(40% 50% at 28% 40%, var(--glow-1), transparent 70%),
+        radial-gradient(35% 45% at 72% 30%, var(--glow-2), transparent 70%),
+        radial-gradient(30% 40% at 55% 75%, var(--glow-3), transparent 70%);
+      filter: blur(20px);
+      z-index: 0;
+    }
+
+    main { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 72px 24px 56px; }
+
+    main { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 72px 24px 56px; }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 14px; font-weight: 500; color: var(--muted);
+      text-decoration: none;
+    }
+    .chip b { color: var(--text); font-weight: 600; }
+
+    h1 { margin: 28px 0 8px; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; }
+    h2 { margin: 40px 0 8px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+    p, li { color: var(--muted); }
+    .date { margin: 0; color: var(--faint); font-size: 14px; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-2); }
+
+    footer {
+      margin-top: 96px; padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--faint); font-size: 14px;
+    }
+
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <main>
+    <a class="chip" href="/">🍃 <b>hokage.dev</b></a>
+    <h1>Privacy Policy</h1>
+    <p class="date">Last updated: 2026-12-19</p>
+
+    <h2>What this is</h2>
+    <p>Hokage Content is a personal tool used only by the owner of the YouTube channel @hokage_dev. It uploads videos to that channel and reads its analytics. It is not offered to the public and has no other users.</p>
+
+    <h2>What it accesses</h2>
+    <p>The app accesses YouTube data only through Google OAuth, with the channel owner's consent. It uses the YouTube Data API v3 (to upload videos) and the YouTube Analytics API (to read channel analytics) for the owner's own channel only.</p>
+
+    <h2>How data is stored</h2>
+    <p>Data is stored only locally on the owner's computer. It is not shared with, transferred to, or sold to any third party.</p>
+
+    <h2>YouTube API Services</h2>
+    <p>Hokage Content uses YouTube API Services. By using it you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See also the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+    <h2>Revoking access</h2>
+    <p>Access can be revoked at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+
+    <h2>Contact</h2>
+    <p>See <a href="https://hokage.dev">hokage.dev</a>.</p>
+
+    <footer>
+      <span>Hokage Content · 2026</span>
+      <a href="/">hokage.dev</a>
+    </footer>
+  </main>
+</body>
+</html>

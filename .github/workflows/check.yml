@@ -30,4 +30,5 @@ jobs:
             done
           done
           curl -fsS -o /dev/null http://127.0.0.1:8080/img/bday.webp || fail=1
+          curl -fsS http://127.0.0.1:8080/privacy | grep -q "Privacy Policy" || fail=1
           exit $fail
