@@ -109,7 +109,8 @@
     }
     .ridges {
       position: absolute; left: 0; right: 0; bottom: -1px;
-      width: 100%; height: clamp(180px, 32vw, 420px);
+      /* never shorter than the art's 2560:620 ratio, or cover crops the peak on wide screens */
+      width: 100%; height: max(clamp(180px, 32vw, 420px), 24.22vw);
       object-fit: cover; object-position: 50% 100%;
       pointer-events: none; user-select: none;
     }
