@@ -38,3 +38,7 @@ jobs:
           echo "$home" | grep -q '<h4>StomDoc</h4>' || { echo "::error::StomDoc card is not named StomDoc"; fail=1; }
           echo "$home" | grep -q 'class="status test">Тестовая версия<' || { echo "::error::StomDoc is not marked as a test version"; fail=1; }
           exit $fail
+      - name: Check pages in a browser
+        run: |
+          npm install --no-save --no-package-lock playwright-core@1.66.1
+          node test/pages.mjs http://127.0.0.1:8080

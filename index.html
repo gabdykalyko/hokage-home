@@ -14,6 +14,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hokage Dev">
@@ -47,6 +49,64 @@
       src: url(/fonts/unbounded-cyrillic.woff2) format("woff2");
       unicode-range: U+0401, U+0410-044F, U+0451; }
 
+    /* Local stand-ins sized to the web fonts, so the swap does not move the page. Spaces, Latin
+       and Cyrillic are separate faces: their widths differ and their files can arrive apart.
+       A: Arial / Liberation Sans (desktop, iOS). R: Roboto (Android). */
+    @font-face { font-family: "Manrope Fallback A"; font-weight: 500 600; src: local("Arial"), local("Liberation Sans");
+      size-adjust: 72%; ascent-override: 148.1%; descent-override: 41.7%; line-gap-override: 0%;
+      unicode-range: U+0020, U+00A0; }
+    @font-face { font-family: "Manrope Fallback A"; font-weight: 500 600; src: local("Arial"), local("Liberation Sans");
+      size-adjust: 102.9%; ascent-override: 103.6%; descent-override: 29.2%; line-gap-override: 0%;
+      unicode-range: U+0000-001F, U+0021-009F, U+00A1-03FF, U+0500-2115, U+2117-FFFF; }
+    @font-face { font-family: "Manrope Fallback A"; font-weight: 500 600; src: local("Arial"), local("Liberation Sans");
+      size-adjust: 106.2%; ascent-override: 100.4%; descent-override: 28.2%; line-gap-override: 0%;
+      unicode-range: U+0400-04FF, U+2116; }
+    @font-face { font-family: "Manrope Fallback A"; font-weight: 700 800; src: local("Arial Bold"), local("Liberation Sans Bold");
+      size-adjust: 72%; ascent-override: 148.1%; descent-override: 41.7%; line-gap-override: 0%;
+      unicode-range: U+0020, U+00A0; }
+    @font-face { font-family: "Manrope Fallback A"; font-weight: 700 800; src: local("Arial Bold"), local("Liberation Sans Bold");
+      size-adjust: 101%; ascent-override: 105.5%; descent-override: 29.7%; line-gap-override: 0%;
+      unicode-range: U+0000-001F, U+0021-009F, U+00A1-03FF, U+0500-2115, U+2117-FFFF; }
+    @font-face { font-family: "Manrope Fallback A"; font-weight: 700 800; src: local("Arial Bold"), local("Liberation Sans Bold");
+      size-adjust: 102%; ascent-override: 104.5%; descent-override: 29.4%; line-gap-override: 0%;
+      unicode-range: U+0400-04FF, U+2116; }
+    @font-face { font-family: "Manrope Fallback R"; font-weight: 500 600; src: local("Roboto"), local("Roboto-Regular");
+      size-adjust: 80.6%; ascent-override: 132.3%; descent-override: 37.2%; line-gap-override: 0%;
+      unicode-range: U+0020, U+00A0; }
+    @font-face { font-family: "Manrope Fallback R"; font-weight: 500 600; src: local("Roboto"), local("Roboto-Regular");
+      size-adjust: 103.8%; ascent-override: 102.7%; descent-override: 28.9%; line-gap-override: 0%;
+      unicode-range: U+0000-001F, U+0021-009F, U+00A1-03FF, U+0500-2115, U+2117-FFFF; }
+    @font-face { font-family: "Manrope Fallback R"; font-weight: 500 600; src: local("Roboto"), local("Roboto-Regular");
+      size-adjust: 102.6%; ascent-override: 103.9%; descent-override: 29.2%; line-gap-override: 0%;
+      unicode-range: U+0400-04FF, U+2116; }
+    @font-face { font-family: "Manrope Fallback R"; font-weight: 700 800; src: local("Roboto Bold"), local("Roboto-Bold");
+      size-adjust: 80.3%; ascent-override: 132.8%; descent-override: 37.4%; line-gap-override: 0%;
+      unicode-range: U+0020, U+00A0; }
+    @font-face { font-family: "Manrope Fallback R"; font-weight: 700 800; src: local("Roboto Bold"), local("Roboto-Bold");
+      size-adjust: 105.5%; ascent-override: 101.0%; descent-override: 28.4%; line-gap-override: 0%;
+      unicode-range: U+0000-001F, U+0021-009F, U+00A1-03FF, U+0500-2115, U+2117-FFFF; }
+    @font-face { font-family: "Manrope Fallback R"; font-weight: 700 800; src: local("Roboto Bold"), local("Roboto-Bold");
+      size-adjust: 106%; ascent-override: 100.6%; descent-override: 28.3%; line-gap-override: 0%;
+      unicode-range: U+0400-04FF, U+2116; }
+    @font-face { font-family: "Unbounded Fallback A"; font-weight: 600 700; src: local("Arial Bold"), local("Liberation Sans Bold");
+      size-adjust: 89.3%; ascent-override: 111.4%; descent-override: 27.4%; line-gap-override: 0%;
+      unicode-range: U+0020, U+00A0; }
+    @font-face { font-family: "Unbounded Fallback A"; font-weight: 600 700; src: local("Arial Bold"), local("Liberation Sans Bold");
+      size-adjust: 134%; ascent-override: 74.3%; descent-override: 18.3%; line-gap-override: 0%;
+      unicode-range: U+0000-001F, U+0021-009F, U+00A1-03FF, U+0500-2115, U+2117-FFFF; }
+    @font-face { font-family: "Unbounded Fallback A"; font-weight: 600 700; src: local("Arial Bold"), local("Liberation Sans Bold");
+      size-adjust: 133.5%; ascent-override: 74.5%; descent-override: 18.4%; line-gap-override: 0%;
+      unicode-range: U+0400-04FF, U+2116; }
+    @font-face { font-family: "Unbounded Fallback R"; font-weight: 600 700; src: local("Roboto Bold"), local("Roboto-Bold");
+      size-adjust: 99.6%; ascent-override: 99.9%; descent-override: 24.6%; line-gap-override: 0%;
+      unicode-range: U+0020, U+00A0; }
+    @font-face { font-family: "Unbounded Fallback R"; font-weight: 600 700; src: local("Roboto Bold"), local("Roboto-Bold");
+      size-adjust: 140%; ascent-override: 71.1%; descent-override: 17.5%; line-gap-override: 0%;
+      unicode-range: U+0000-001F, U+0021-009F, U+00A1-03FF, U+0500-2115, U+2117-FFFF; }
+    @font-face { font-family: "Unbounded Fallback R"; font-weight: 600 700; src: local("Roboto Bold"), local("Roboto-Bold");
+      size-adjust: 138%; ascent-override: 72.1%; descent-override: 17.8%; line-gap-override: 0%;
+      unicode-range: U+0400-04FF, U+2116; }
+
     /* Alatau Dusk palette from the Hokage Dev brand kit */
     :root {
       color-scheme: dark;
@@ -65,7 +125,7 @@
       --card: rgba(22, 50, 74, .38);
       --card-hover: rgba(22, 50, 74, .62);
       --live: #5ad69a;
-      --display: "Unbounded", "Manrope", system-ui, sans-serif;
+      --display: "Unbounded", "Unbounded Fallback A", "Unbounded Fallback R", system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -74,7 +134,7 @@
       margin: 0;
       background: var(--night);
       color: var(--cream);
-      font: 500 16px/1.6 "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      font: 500 16px/1.6 "Manrope", "Manrope Fallback A", "Manrope Fallback R", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -129,13 +189,13 @@
     .eyebrow b { color: var(--teal-text); font-weight: 700; }
     h1 {
       margin: 22px 0 20px;
-      max-width: 15ch;
+      max-width: 13.875em; /* 15ch of Unbounded */
       font: 700 clamp(30px, 6.2vw, 68px)/1.08 var(--display);
       letter-spacing: -.03em;
       text-wrap: balance;
     }
     h1 em { font-style: normal; color: var(--sun); white-space: nowrap; }
-    .lead { margin: 0; max-width: 40ch; color: var(--muted); font-size: clamp(18px, 2.2vw, 22px); line-height: 1.5; }
+    .lead { margin: 0; max-width: 25.04em; /* 40ch of Manrope */ color: var(--muted); font-size: clamp(18px, 2.2vw, 22px); line-height: 1.5; }
 
     .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 36px; }
     .btn {
