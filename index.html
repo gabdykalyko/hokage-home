@@ -202,6 +202,8 @@
     .proj .foot { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
     .status { display: inline-flex; align-items: center; gap: 8px; color: var(--live); font-weight: 700; }
     .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(90, 214, 154, .2); }
+    .status.test { color: var(--sun); }
+    .status.test::before { box-shadow: 0 0 0 3px rgba(243, 179, 61, .2); }
     .proj .go { color: var(--muted); font-weight: 700; transition: color .2s, transform .2s; }
     a.proj:hover .go { color: var(--sun); transform: translateX(3px); }
 
@@ -383,10 +385,10 @@
           <a class="card proj" href="https://stomdoc.hokage.dev">
             <div class="top">
               <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3C5 3 3.5 5 3.5 7.5c0 3 1.5 4.5 2 8 .4 3 1 5.5 2.5 5.5 1.8 0 1.6-5 4-5s2.2 5 4 5c1.5 0 2.1-2.5 2.5-5.5.5-3.5 2-5 2-8C20.5 5 19 3 16.5 3c-2 0-2.8 1-4.5 1S9.5 3 7.5 3Z"/></svg></div>
-              <div><h4>Dentistry</h4><p class="host">stomdoc.hokage.dev</p></div>
+              <div><h4>StomDoc</h4><p class="host">stomdoc.hokage.dev</p></div>
             </div>
             <p class="desc">Поиск стоматологов и клиник: профили, отзывы, портфолио и запись на приём.</p>
-            <div class="foot"><span class="status">Работает</span><span class="go" aria-hidden="true">Открыть →</span></div>
+            <div class="foot"><span class="status test">Тестовая версия</span><span class="go" aria-hidden="true">Открыть →</span></div>
           </a>
           <a class="card proj" href="https://duel.hokage.dev">
             <div class="top">
