@@ -5,114 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — hokage.dev</title>
   <meta name="description" content="Privacy Policy for Hokage Content, a personal YouTube tool for the @hokage_dev channel.">
-  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0b1522">
   <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #fbfaf8;
-      --text: #16171a;
-      --muted: #5f626a;
-      --faint: #7d8087;
-      --line: rgba(22, 23, 26, .08);
-      --glass: rgba(255, 255, 255, .62);
-      --glass-hover: rgba(255, 255, 255, .85);
-      --shadow: 0 1px 2px rgba(22, 23, 26, .04), 0 8px 24px -12px rgba(22, 23, 26, .12);
-      --shadow-hover: 0 2px 4px rgba(22, 23, 26, .05), 0 18px 40px -16px rgba(232, 100, 20, .28);
-      --accent: #d9570a;
-      --accent-2: #f29a1a;
-      --live: #12884c;
-      --glow-1: rgba(250, 140, 40, .28);
-      --glow-2: rgba(255, 196, 92, .22);
-      --glow-3: rgba(95, 179, 107, .14);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0c0d10;
-        --text: #f1f1f3;
-        --muted: #a0a3ab;
-        --faint: #858892;
-        --line: rgba(255, 255, 255, .09);
-        --glass: rgba(255, 255, 255, .04);
-        --glass-hover: rgba(255, 255, 255, .07);
-        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -16px rgba(0, 0, 0, .6);
-        --shadow-hover: 0 2px 4px rgba(0, 0, 0, .3), 0 20px 44px -18px rgba(240, 110, 30, .35);
-        --accent: #ff7a1f;
-        --accent-2: #ffb340;
-        --live: #34d17f;
-        --glow-1: rgba(255, 110, 20, .22);
-        --glow-2: rgba(255, 170, 60, .12);
-        --glow-3: rgba(80, 200, 120, .08);
-      }
-    }
-
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* soft glow behind the hero */
-    .glow {
-      position: absolute;
-      inset: -20vh -10vw auto;
-      height: 80vh;
-      pointer-events: none;
-      background:
-        radial-gradient(40% 50% at 28% 40%, var(--glow-1), transparent 70%),
-        radial-gradient(35% 45% at 72% 30%, var(--glow-2), transparent 70%),
-        radial-gradient(30% 40% at 55% 75%, var(--glow-3), transparent 70%);
-      filter: blur(20px);
-      z-index: 0;
-    }
-
-    main { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 72px 24px 56px; }
-
-    main { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 72px 24px 56px; }
-
-    .chip {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px 6px 10px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      font-size: 14px; font-weight: 500; color: var(--muted);
-      text-decoration: none;
-    }
-    .chip b { color: var(--text); font-weight: 600; }
-
-    h1 { margin: 28px 0 8px; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; }
-    h2 { margin: 40px 0 8px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
-    p, li { color: var(--muted); }
-    .date { margin: 0; color: var(--faint); font-size: 14px; }
-    a { color: var(--accent); text-underline-offset: 3px; }
-    a:hover { color: var(--accent-2); }
-
-    footer {
-      margin-top: 96px; padding-top: 24px;
-      border-top: 1px solid var(--line);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      color: var(--faint); font-size: 14px;
-    }
-
-    footer a { color: inherit; }
-  </style>
+  <link rel="stylesheet" href="/page.css">
 </head>
 <body>
-  <div class="glow" aria-hidden="true"></div>
   <main>
-    <a class="chip" href="/">🍃 <b>hokage.dev</b></a>
+    <a class="brand" href="/"><img src="/img/logo.svg" alt="" width="40" height="40">Hokage Dev</a>
     <h1>Privacy Policy</h1>
     <p class="date">Last updated: 2026-12-19</p>
 

@@ -106,3 +106,9 @@ p, li { color: var(--muted); }
 .brand img { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line); padding: 2px; }
 .btn { display: inline-flex; align-items: center; min-height: 52px; margin-top: 20px; padding: 0 26px; border-radius: 14px; background: var(--sun); color: var(--ink); font-weight: 700; text-decoration: none; }
 .btn:hover { background: var(--sun-hi); color: var(--ink); }
+
+/* privacy */
+h2 { margin: 40px 0 8px; font-size: 19px; }
+.date { margin: 0; color: var(--faint); font-size: 14px; }
+footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px; }
+footer a { color: inherit; }

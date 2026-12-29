@@ -31,5 +31,17 @@ for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1280, 800],
   await page.close();
 }
 
+// Nothing may stick out sideways on a phone.
+for (const path of ['/', '/privacy', '/does-not-exist']) {
+  for (const width of [320, 390]) {
+    const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.goto(base + path);
+    const scroll = await page.evaluate(() => document.documentElement.scrollWidth);
+    check(scroll <= width, `${path} at ${width}px is ${scroll}px wide`);
+    await context.close();
+  }
+}
+
 await browser.close();
 process.exit(failed ? 1 : 0);
