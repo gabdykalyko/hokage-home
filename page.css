@@ -1,0 +1,115 @@
+/* Shared by the secondary pages (404, privacy). Fonts and palette match index.html. */
+/* Self-hosted, subset fonts (SIL OFL 1.1, see fonts/README.md). */
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 500 800; font-display: swap;
+  src: url(/fonts/manrope-latin.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AB, U+00B7, U+00BB, U+2013-2014, U+2019, U+201C-201E, U+2026, U+2190, U+2192, U+2197; }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 500 800; font-display: swap;
+  src: url(/fonts/manrope-cyrillic.woff2) format("woff2");
+  unicode-range: U+0401, U+0410-044F, U+0451, U+2116; }
+@font-face { font-family: "Unbounded"; font-style: normal; font-weight: 600 700; font-display: swap;
+  src: url(/fonts/unbounded-latin.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A0, U+00B7, U+2014; }
+@font-face { font-family: "Unbounded"; font-style: normal; font-weight: 600 700; font-display: swap;
+  src: url(/fonts/unbounded-cyrillic.woff2) format("woff2");
+  unicode-range: U+0401, U+0410-044F, U+0451; }
+
+/* Local stand-ins sized to the web fonts, so the swap does not move the page. Spaces, Latin
+   and Cyrillic are separate faces: their widths differ and their files can arrive apart.
+   A: Arial / Liberation Sans (desktop, iOS). R: Roboto (Android). */
+@font-face { font-family: "Manrope Fallback A"; font-weight: 500 600; src: local("Arial"), local("Liberation Sans");
+  size-adjust: 72%; ascent-override: 148.1%; descent-override: 41.7%; line-gap-override: 0%;
+  unicode-range: U+0020, U+00A0; }
+@font-face { font-family: "Manrope Fallback A"; font-weight: 500 600; src: local("Arial"), local("Liberation Sans");
+  size-adjust: 102.9%; ascent-override: 103.6%; descent-override: 29.2%; line-gap-override: 0%;
+  unicode-range: U+0000-001F, U+0021-009F, U+00A1-03FF, U+0500-2115, U+2117-FFFF; }
+@font-face { font-family: "Manrope Fallback A"; font-weight: 500 600; src: local("Arial"), local("Liberation Sans");
+  size-adjust: 106.2%; ascent-override: 100.4%; descent-override: 28.2%; line-gap-override: 0%;
+  unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: "Manrope Fallback A"; font-weight: 700 800; src: local("Arial Bold"), local("Liberation Sans Bold");
+  size-adjust: 72%; ascent-override: 148.1%; descent-override: 41.7%; line-gap-override: 0%;
+  unicode-range: U+0020, U+00A0; }
+@font-face { font-family: "Manrope Fallback A"; font-weight: 700 800; src: local("Arial Bold"), local("Liberation Sans Bold");
+  size-adjust: 101%; ascent-override: 105.5%; descent-override: 29.7%; line-gap-override: 0%;
+  unicode-range: U+0000-001F, U+0021-009F, U+00A1-03FF, U+0500-2115, U+2117-FFFF; }
+@font-face { font-family: "Manrope Fallback A"; font-weight: 700 800; src: local("Arial Bold"), local("Liberation Sans Bold");
+  size-adjust: 102%; ascent-override: 104.5%; descent-override: 29.4%; line-gap-override: 0%;
+  unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: "Manrope Fallback R"; font-weight: 500 600; src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 80.6%; ascent-override: 132.3%; descent-override: 37.2%; line-gap-override: 0%;
+  unicode-range: U+0020, U+00A0; }
+@font-face { font-family: "Manrope Fallback R"; font-weight: 500 600; src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 103.8%; ascent-override: 102.7%; descent-override: 28.9%; line-gap-override: 0%;
+  unicode-range: U+0000-001F, U+0021-009F, U+00A1-03FF, U+0500-2115, U+2117-FFFF; }
+@font-face { font-family: "Manrope Fallback R"; font-weight: 500 600; src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 102.6%; ascent-override: 103.9%; descent-override: 29.2%; line-gap-override: 0%;
+  unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: "Manrope Fallback R"; font-weight: 700 800; src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 80.3%; ascent-override: 132.8%; descent-override: 37.4%; line-gap-override: 0%;
+  unicode-range: U+0020, U+00A0; }
+@font-face { font-family: "Manrope Fallback R"; font-weight: 700 800; src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 105.5%; ascent-override: 101.0%; descent-override: 28.4%; line-gap-override: 0%;
+  unicode-range: U+0000-001F, U+0021-009F, U+00A1-03FF, U+0500-2115, U+2117-FFFF; }
+@font-face { font-family: "Manrope Fallback R"; font-weight: 700 800; src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 106%; ascent-override: 100.6%; descent-override: 28.3%; line-gap-override: 0%;
+  unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: "Unbounded Fallback A"; font-weight: 600 700; src: local("Arial Bold"), local("Liberation Sans Bold");
+  size-adjust: 89.3%; ascent-override: 111.4%; descent-override: 27.4%; line-gap-override: 0%;
+  unicode-range: U+0020, U+00A0; }
+@font-face { font-family: "Unbounded Fallback A"; font-weight: 600 700; src: local("Arial Bold"), local("Liberation Sans Bold");
+  size-adjust: 134%; ascent-override: 74.3%; descent-override: 18.3%; line-gap-override: 0%;
+  unicode-range: U+0000-001F, U+0021-009F, U+00A1-03FF, U+0500-2115, U+2117-FFFF; }
+@font-face { font-family: "Unbounded Fallback A"; font-weight: 600 700; src: local("Arial Bold"), local("Liberation Sans Bold");
+  size-adjust: 133.5%; ascent-override: 74.5%; descent-override: 18.4%; line-gap-override: 0%;
+  unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: "Unbounded Fallback R"; font-weight: 600 700; src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 99.6%; ascent-override: 99.9%; descent-override: 24.6%; line-gap-override: 0%;
+  unicode-range: U+0020, U+00A0; }
+@font-face { font-family: "Unbounded Fallback R"; font-weight: 600 700; src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 140%; ascent-override: 71.1%; descent-override: 17.5%; line-gap-override: 0%;
+  unicode-range: U+0000-001F, U+0021-009F, U+00A1-03FF, U+0500-2115, U+2117-FFFF; }
+@font-face { font-family: "Unbounded Fallback R"; font-weight: 600 700; src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 138%; ascent-override: 72.1%; descent-override: 17.8%; line-gap-override: 0%;
+  unicode-range: U+0400-04FF, U+2116; }
+
+:root {
+  color-scheme: dark;
+  --night: #0b1522;
+  --ink: #0e1a2b;
+  --cream: #f4ebdd;
+  --sun: #f3b33d;
+  --sun-hi: #ffc75c;
+  --muted: #b4bfcc;
+  --faint: #8d9aab;
+  --line: rgba(244, 235, 221, .1);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--night);
+  color: var(--cream);
+  font: 500 16px/1.6 "Manrope", "Manrope Fallback A", "Manrope Fallback R", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+a { color: var(--sun); text-underline-offset: 3px; }
+a:hover { color: var(--sun-hi); }
+:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+main { max-width: 720px; margin: 0 auto; padding: 40px 24px 56px; }
+h1, h2 { font-family: "Unbounded", "Unbounded Fallback A", "Unbounded Fallback R", system-ui, sans-serif; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+h1 { margin: 40px 0 16px; font-size: clamp(28px, 6vw, 44px); }
+p, li { color: var(--muted); }
+.brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--cream); font-weight: 800; font-size: 18px; text-decoration: none; }
+.brand:hover { color: var(--cream); }
+.brand img { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line); padding: 2px; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; margin-top: 20px; padding: 0 26px; border-radius: 14px; background: var(--sun); color: var(--ink); font-weight: 700; text-decoration: none; }
+.btn:hover { background: var(--sun-hi); color: var(--ink); }
+
+/* privacy */
+h2 { margin: 40px 0 8px; font-size: 19px; }
+.date { margin: 0; color: var(--faint); font-size: 14px; }
+footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px; }
+footer a { color: inherit; }
+#ru h1 { margin-top: 72px; font-size: clamp(17px, 5.2vw, 36px); } /* fits «конфиденциальности» on one line */
